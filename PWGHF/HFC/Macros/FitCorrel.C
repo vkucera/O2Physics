@@ -35,6 +35,7 @@
 #include <Rtypes.h>
 #include <RtypesCore.h>
 
+#include <cstddef>
 #include <cstdio>
 #include <iostream>
 #include <string>
@@ -118,7 +119,7 @@ void fitCorrelDs(const TString& cfgFileName = "config_CorrAnalysis.json")
   int const fixBase = config["FixBaseline"].GetInt();
   int const fixMean = config["FixMean"].GetInt();
 
-  int const nBaselinePoints = config["nBaselinePoints"].GetInt();
+  std::size_t const nBaselinePoints = config["nBaselinePoints"].GetInt();
   std::vector<int> pointsForBaselineVec;
   const Value& pointsForBaselineValue = config["binsForBaseline"];
   readArray(pointsForBaselineValue, pointsForBaselineVec);
