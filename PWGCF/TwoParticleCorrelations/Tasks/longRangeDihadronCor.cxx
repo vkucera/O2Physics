@@ -895,7 +895,7 @@ struct LongRangeDihadronCor {
       getChannel(ft0, iCh, chanelid, ampl, corType, MixedEvent + 1);
       auto phi = getPhiFT0(chanelid, corType);
       auto eta = getEtaFT0(chanelid, corType);
-      for (float ihit = 0; ihit < ampl; ihit++) {
+      for (int ihit = 0; ihit < ampl; ihit++) {
         cfgCumulantConfig.fGFW->Fill(eta, 1, phi, 1., 1);
       }
     }
