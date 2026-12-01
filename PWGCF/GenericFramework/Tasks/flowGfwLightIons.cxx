@@ -279,7 +279,6 @@ struct FlowGfwLightIons {
     double v3{0.};
     double v4{0.};
     int density{0};
-    DensityCorr() = default;
   };
 
   // region indices for consistency flag
