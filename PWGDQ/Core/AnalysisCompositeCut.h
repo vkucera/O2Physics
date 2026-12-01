@@ -20,7 +20,6 @@
 
 #include <RtypesCore.h>
 
-#include <cstddef>
 #include <stdexcept>
 #include <vector>
 

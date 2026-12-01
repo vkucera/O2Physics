@@ -27,7 +27,6 @@
 #include <TString.h>
 #include <TStyle.h>
 #include <TSystem.h>
-#include <TText.h>
 
 #include <rapidjson/document.h>
 #include <rapidjson/filereadstream.h>
@@ -35,6 +34,7 @@
 #include <Rtypes.h>
 #include <RtypesCore.h>
 
+#include <array>
 #include <cstddef>
 #include <cstdio>
 #include <iostream>

@@ -29,6 +29,7 @@
 
 #include <RtypesCore.h>
 
+#include <array>
 #include <cstdio>
 #include <iostream>
 #include <string>
