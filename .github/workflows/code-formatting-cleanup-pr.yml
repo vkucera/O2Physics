@@ -3,7 +3,7 @@ name: Formatting cleanup PR
 
 'on':
   workflow_run:
-    workflows: ["Formatting"]   # must match the name of that repo's unprivileged caller
+    workflows: ["Formatting"]   # name of the unprivileged formatting workflow
     types: [completed]
 
 permissions: {}
@@ -16,6 +16,15 @@ jobs:
     permissions:
       actions: read
       pull-requests: read
-    uses: alisw/ali-bot/.github/workflows/c++-code-formatting-cleanup-pr.yml@master
+    uses: alisw/ali-bot/.github/workflows/cleanup-pr.yml@master
+    with:
+      artifact-name: formatting-handoff
+      branch-prefix: alibot-cleanup-
+      commit-message: Please consider the following formatting changes
+      pr-title: Please consider the following formatting changes to
+      tool: '`clang-format`'
+      pr-body-footer: >-
+        You can find the AliceO2 coding conventions at
+        <https://github.com/AliceO2Group/CodingGuidelines>.
     secrets:
       alibuild_github_token: ${{ secrets.ALIBUILD_GITHUB_TOKEN }}
