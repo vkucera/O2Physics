@@ -36,13 +36,8 @@ jobs:
         id: ml
         uses: oxsecurity/megalinter@v10.2.0
         env:
-          # All available variables are described in documentation:
-          # https://megalinter.io/configuration/
           VALIDATE_ALL_CODEBASE: false
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # The token is read-only for fork PRs, so the reporters cannot post.
-          GITHUB_COMMENT_REPORTER: false
-          GITHUB_STATUS_REPORTER: false
 
       # Upload MegaLinter artifacts
       - name: Archive production artifacts
