@@ -402,6 +402,7 @@ def main(config):
             if is_save_canvas_as_macro[PlotType.Cov]:
                 canv_cov.SaveAs(f"canv_cov_{ipt+1}.C")
         else:
+               #   test
             print(f"Minimization for pT {pt_min}, {pt_max} not successful")
             hist_minimisation_status.SetBinContent(ipt+1, MinimisationStatus.Fail)
             canv_rawy = ROOT.TCanvas("c_rawy_minimization_error", "Minimization error", 500, 500)
