@@ -259,21 +259,21 @@ def main(config):
     n_sets = len(hist_rawy)
     pt_axis_title = hist_rawy[0].GetXaxis().GetTitle()
     for ipt in range(hist_rawy[0].GetNbinsX()):
-        if pt_bin_to_process != -1 and ipt + 1 != pt_bin_to_process:
+        if pt_bin_to_process != -1 and ipt+1 != pt_bin_to_process:
             continue
         all_vectors_monotonous = MinimisationStatus.Success
-        pt_min = hist_rawy[0].GetXaxis().GetBinLowEdge(ipt + 1)
-        pt_max = hist_rawy[0].GetXaxis().GetBinUpEdge(ipt + 1)
-        print(f"\n\nINFO: processing pt range {ipt + 1} from {pt_min} to {pt_max} {pt_axis_title}")
+        pt_min = hist_rawy[0].GetXaxis().GetBinLowEdge(ipt+1)
+        pt_max = hist_rawy[0].GetXaxis().GetBinUpEdge(ipt+1)
+        print(f"\n\nINFO: processing pt range {ipt+1} from {pt_min} to {pt_max} {pt_axis_title}")
 
         rawy, effp, effnp, unc_rawy, unc_effp, unc_effnp = (np.zeros(n_sets) for _ in range(6))
         for iset, (hrawy, heffp, heffnp) in enumerate(zip(hist_rawy, hist_effp, hist_effnp)):
-            rawy[iset] = hrawy.GetBinContent(ipt + 1)
-            effp[iset] = heffp.GetBinContent(ipt + 1)
-            effnp[iset] = heffnp.GetBinContent(ipt + 1)
-            unc_rawy[iset] = hrawy.GetBinError(ipt + 1)
-            unc_effp[iset] = heffp.GetBinError(ipt + 1)
-            unc_effnp[iset] = heffnp.GetBinError(ipt + 1)
+            rawy[iset] = hrawy.GetBinContent(ipt+1)
+            effp[iset] = heffp.GetBinContent(ipt+1)
+            effnp[iset] = heffnp.GetBinContent(ipt+1)
+            unc_rawy[iset] = hrawy.GetBinError(ipt+1)
+            unc_effp[iset] = heffp.GetBinError(ipt+1)
+            unc_effnp[iset] = heffnp.GetBinError(ipt+1)
 
         if cfg["minimisation"]["correlated"]:
             if not (np.all(rawy[1:] > rawy[:-1]) or np.all(rawy[1:] < rawy[:-1])):
@@ -300,38 +300,38 @@ def main(config):
         minimiser = CutVarMinimiser(rawy, effp, effnp, unc_rawy, unc_effp, unc_effnp)
         status = minimiser.minimise_system(cfg["minimisation"]["correlated"])
 
-        if status != MinimisationStatus.Fail:
-            hist_corry_prompt.SetBinContent(ipt + 1, minimiser.get_prompt_yield_and_error()[0])
-            hist_corry_prompt.SetBinError(ipt + 1, minimiser.get_prompt_yield_and_error()[1])
-            hist_corry_nonprompt.SetBinContent(ipt + 1, minimiser.get_nonprompt_yield_and_error()[0])
-            hist_corry_nonprompt.SetBinError(ipt + 1, minimiser.get_nonprompt_yield_and_error()[1])
-            hist_covariance_pnp.SetBinContent(ipt + 1, minimiser.get_prompt_nonprompt_cov())
-            hist_covariance_pnp.SetBinError(ipt + 1, 0)
-            hist_covariance_pp.SetBinContent(ipt + 1, minimiser.get_prompt_prompt_cov())
-            hist_covariance_pp.SetBinError(ipt + 1, 0)
-            hist_covariance_npnp.SetBinContent(ipt + 1, minimiser.get_nonprompt_nonprompt_cov())
-            hist_covariance_npnp.SetBinError(ipt + 1, 0)
+        if status != MinimisationStatus.Fail  :
+            hist_corry_prompt.SetBinContent(ipt+1, minimiser.get_prompt_yield_and_error()[0])
+            hist_corry_prompt.SetBinError(ipt+1, minimiser.get_prompt_yield_and_error()[1])
+            hist_corry_nonprompt.SetBinContent(ipt+1, minimiser.get_nonprompt_yield_and_error()[0])
+            hist_corry_nonprompt.SetBinError(ipt+1, minimiser.get_nonprompt_yield_and_error()[1])
+            hist_covariance_pnp.SetBinContent(ipt+1, minimiser.get_prompt_nonprompt_cov())
+            hist_covariance_pnp.SetBinError(ipt+1, 0)
+            hist_covariance_pp.SetBinContent(ipt+1, minimiser.get_prompt_prompt_cov())
+            hist_covariance_pp.SetBinError(ipt+1, 0)
+            hist_covariance_npnp.SetBinContent(ipt+1, minimiser.get_nonprompt_nonprompt_cov())
+            hist_covariance_npnp.SetBinError(ipt+1, 0)
             corr_frac_prompt = minimiser.get_corr_prompt_fraction()
             corr_frac_nonprompt = minimiser.get_corr_nonprompt_fraction()
-            hist_corrfrac_prompt.SetBinContent(ipt + 1, corr_frac_prompt[0])
-            hist_corrfrac_prompt.SetBinError(ipt + 1, corr_frac_prompt[1])
-            hist_corrfrac_nonprompt.SetBinContent(ipt + 1, corr_frac_nonprompt[0])
-            hist_corrfrac_nonprompt.SetBinError(ipt + 1, corr_frac_nonprompt[1])
-            hist_minimisation_status.SetBinContent(ipt + 1, max(status, all_vectors_monotonous))
-            hist_red_chi2.SetBinContent(ipt + 1, minimiser.get_red_chi2())
+            hist_corrfrac_prompt.SetBinContent(ipt+1, corr_frac_prompt[0])
+            hist_corrfrac_prompt.SetBinError(ipt+1, corr_frac_prompt[1])
+            hist_corrfrac_nonprompt.SetBinContent(ipt+1, corr_frac_nonprompt[0])
+            hist_corrfrac_nonprompt.SetBinError(ipt+1, corr_frac_nonprompt[1])
+            hist_minimisation_status.SetBinContent(ipt+1, max(status, all_vectors_monotonous))
+            hist_red_chi2.SetBinContent(ipt+1, minimiser.get_red_chi2())
             if cfg["central_efficiency"]["computerawfrac"]:
                 raw_frac_prompt = minimiser.get_raw_prompt_fraction(
-                    hist_central_effp.GetBinContent(ipt + 1), hist_central_effnp.GetBinContent(ipt + 1)
+                    hist_central_effp.GetBinContent(ipt+1), hist_central_effnp.GetBinContent(ipt+1)
                 )
                 raw_frac_nonprompt = minimiser.get_raw_nonprompt_fraction(
-                    hist_central_effp.GetBinContent(ipt + 1), hist_central_effnp.GetBinContent(ipt + 1)
+                    hist_central_effp.GetBinContent(ipt+1), hist_central_effnp.GetBinContent(ipt+1)
                 )
-                hist_frac_raw_prompt.SetBinContent(ipt + 1, raw_frac_prompt[0])
-                hist_frac_raw_prompt.SetBinError(ipt + 1, raw_frac_prompt[1])
-                hist_frac_raw_nonprompt.SetBinContent(ipt + 1, raw_frac_nonprompt[0])
-                hist_frac_raw_nonprompt.SetBinError(ipt + 1, raw_frac_nonprompt[1])
+                hist_frac_raw_prompt.SetBinContent(ipt+1, raw_frac_prompt[0])
+                hist_frac_raw_prompt.SetBinError(ipt+1, raw_frac_prompt[1])
+                hist_frac_raw_nonprompt.SetBinContent(ipt+1, raw_frac_nonprompt[0])
+                hist_frac_raw_nonprompt.SetBinError(ipt+1, raw_frac_nonprompt[1])
 
-            hist_bin_title = f"bin # {ipt + 1}; {pt_axis_title}#in ({pt_min}; {pt_max})"
+            hist_bin_title = f"bin # {ipt+1}; {pt_axis_title}#in ({pt_min}; {pt_max})"
 
             hist_bin_title_rawy = hist_bin_title if is_draw_title[PlotType.Rawy] else ""
             canv_rawy, histos_rawy, _leg_r = minimiser.plot_result(f"_pt_{pt_min}_to_{pt_max}", hist_bin_title_rawy)
@@ -342,7 +342,7 @@ def main(config):
                 for hist in histos_rawy.values():
                     hist.Write()
             if is_save_canvas_as_macro[PlotType.Rawy]:
-                canv_rawy.SaveAs(f"canv_rawy_{ipt + 1}.C")
+                canv_rawy.SaveAs(f"canv_rawy_{ipt+1}.C")
 
             hist_bin_title_unc = hist_bin_title if is_draw_title[PlotType.Unc] else ""
             canv_unc, histos_unc, _leg_unc = minimiser.plot_uncertainties(
@@ -355,7 +355,7 @@ def main(config):
                 for hist in histos_unc.values():
                     hist.Write()
             if is_save_canvas_as_macro[PlotType.Unc]:
-                canv_unc.SaveAs(f"canv_unc_{ipt + 1}.C")
+                canv_unc.SaveAs(f"canv_unc_{ipt+1}.C")
 
             hist_bin_title_rel_unc = hist_bin_title if is_draw_title[PlotType.RelUnc] else ""
             canv_rel_unc, histos_rel_unc, _leg_rel_unc = minimiser.plot_relative_uncertainties(
@@ -368,7 +368,7 @@ def main(config):
                 for hist in histos_rel_unc.values():
                     hist.Write()
             if is_save_canvas_as_macro[PlotType.RelUnc]:
-                canv_rel_unc.SaveAs(f"canv_rel_unc_{ipt + 1}.C")
+                canv_rel_unc.SaveAs(f"canv_rel_unc_{ipt+1}.C")
 
             hist_bin_title_eff = hist_bin_title if is_draw_title[PlotType.Eff] else ""
             canv_eff, histos_eff, _leg_e = minimiser.plot_efficiencies(f"_pt_{pt_min}_to_{pt_max}", hist_bin_title_eff)
@@ -379,7 +379,7 @@ def main(config):
                 for hist in histos_eff.values():
                     hist.Write()
             if is_save_canvas_as_macro[PlotType.Eff]:
-                canv_eff.SaveAs(f"canv_eff_{ipt + 1}.C")
+                canv_eff.SaveAs(f"canv_eff_{ipt+1}.C")
 
             hist_bin_title_frac = hist_bin_title if is_draw_title[PlotType.Frac] else ""
             canv_frac, histos_frac, _leg_f = minimiser.plot_fractions(f"_pt_{pt_min}_to_{pt_max}", hist_bin_title_frac)
@@ -390,7 +390,7 @@ def main(config):
                 for hist in histos_frac.values():
                     hist.Write()
             if is_save_canvas_as_macro[PlotType.Frac]:
-                canv_frac.SaveAs(f"canv_frac_{ipt + 1}.C")
+                canv_frac.SaveAs(f"canv_frac_{ipt+1}.C")
 
             hist_bin_title_cov = hist_bin_title if is_draw_title[PlotType.Cov] else ""
             canv_cov, histo_cov = minimiser.plot_cov_matrix(True, f"_pt_{pt_min}_to_{pt_max}", hist_bin_title_cov)
@@ -400,10 +400,10 @@ def main(config):
             if is_save_to_root_file[ObjectToSave.CorrelationMatrix]:
                 histo_cov.Write()
             if is_save_canvas_as_macro[PlotType.Cov]:
-                canv_cov.SaveAs(f"canv_cov_{ipt + 1}.C")
+                canv_cov.SaveAs(f"canv_cov_{ipt+1}.C")
         else:
             print(f"Minimization for pT {pt_min}, {pt_max} not successful")
-            hist_minimisation_status.SetBinContent(ipt + 1, MinimisationStatus.Fail)
+            hist_minimisation_status.SetBinContent(ipt+1, MinimisationStatus.Fail)
             canv_rawy = ROOT.TCanvas("c_rawy_minimization_error", "Minimization error", 500, 500)
             canv_eff = ROOT.TCanvas("c_eff_minimization_error", "Minimization error", 500, 500)
             canv_frac = ROOT.TCanvas("c_frac_minimization_error", "Minimization error", 500, 500)
