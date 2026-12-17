@@ -16,7 +16,7 @@ jobs:
     permissions:
       actions: read
       pull-requests: read
-    uses: alisw/ali-bot/.github/workflows/cleanup-pr.yml@master
+    uses: vkucera/ali-bot/.github/workflows/cleanup-pr.yml@master
     with:
       artifact-name: megalinter-handoff
       branch-prefix: alibot-cleanup-ml-
